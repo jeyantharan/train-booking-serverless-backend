@@ -1,0 +1,42 @@
+name: SQA Deployment
+run-name: SQA Deployment
+
+on:
+  push:
+    branches:
+      - sqa
+
+jobs:
+  sqa-deployment:
+    runs-on: ubuntu-latest
+    environment: SQA
+    env:
+      ENV: SQA
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Configure AWS Credentials for deployment
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ vars.AWS_REGION }}
+
+      - name: Deploy
+        id: deploy
+        run: npx cdk deploy -c env=SQA -c namespace= --require-approval never --outputs-file ./cdk-outputs.json
+        env:
+          ENV: ${{ env.ENV }}
+          CDK_AWS_ACCOUNT_ID: ${{ secrets.CDK_AWS_ACCOUNT_ID }}
+          CDK_STACK_NAME_PREFIX: ${{ secrets.CDK_STACK_NAME_PREFIX }}
+          CDK_AWS_REGION: ${{ vars.AWS_REGION }}
