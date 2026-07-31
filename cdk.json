@@ -1,5 +1,5 @@
 {
-  "app": "npx ts-node --prefer-ts-exts bin/train_booking.ts",
+  "app": "npx ts-node --prefer-ts-exts infrastructure/index.ts",
   "watch": {
     "include": [
       "**"
@@ -88,6 +88,25 @@
     "@aws-cdk/aws-events:requireEventBusPolicySid": true,
     "@aws-cdk/core:aspectPrioritiesMutating": true,
     "@aws-cdk/aws-dynamodb:retainTableReplica": true,
-    "@aws-cdk/aws-stepfunctions:useDistributedMapResultWriterV2": true
+    "@aws-cdk/aws-stepfunctions:useDistributedMapResultWriterV2": true,
+
+    "DEV": {
+      "CDK_ACCOUNT": "629923846720",
+      "CDK_REGION": "us-east-1",
+      "CDK_STACK_NAME_PREFIX": "trainbooking",
+      "LOG_LEVEL": "INFO"
+    },
+    "SQA": {
+      "CDK_ACCOUNT": "629923846720",
+      "CDK_REGION": "us-east-1",
+      "CDK_STACK_NAME_PREFIX": "trainbooking",
+      "LOG_LEVEL": "INFO"
+    },
+    "PRD": {
+      "CDK_ACCOUNT": "629923846720",
+      "CDK_REGION": "us-east-1",
+      "CDK_STACK_NAME_PREFIX": "trainbooking",
+      "LOG_LEVEL": "INFO"
+    }
   }
 }
